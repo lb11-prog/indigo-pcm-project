@@ -1,0 +1,476 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Performance & Career Management — IndiGo Airlines</title>
+  <meta name="description" content="Performance and Career Management at IndiGo Airlines — animated project page" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --indigo:#0b57a1;
+      --indigo-2:#083f78;
+      --accent:#00a3e0;
+      --muted:#6b7280;
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.75);
+      --shadow: 0 10px 30px rgba(11,87,161,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg),#fff);
+      -webkit-font-smoothing:antialiased;color:#0d1b2a;line-height:1.5;
+    }
+    a{color:inherit}
+    .container{max-width:1150px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);border-bottom:1px solid rgba(10,30,60,0.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--indigo),var(--indigo-2));color:white;font-weight:800;font-size:18px;
+      box-shadow:0 6px 18px rgba(11,87,161,0.14);
+    }
+    nav ul{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--indigo-2)}
+    nav a:hover{background:var(--indigo);color:white;box-shadow:var(--shadow)}
+    .btn{padding:8px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--indigo);color:white}
+    .btn.ghost{background:transparent;border:1px solid rgba(11,87,161,0.12);color:var(--indigo-2)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:38px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.98), #fff); border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--indigo));color:white;font-weight:700;font-size:12px}
+    h1{font-size:34px;color:var(--indigo-2);margin:12px 0 8px}
+    .lead{color:var(--muted);font-size:16px}
+
+    /* Parallax hero image */
+    .hero-media{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(11,87,161,0.12)}
+    .hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-stats{display:flex;gap:12px;margin-top:16px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.95), #fff);padding:12px;border-radius:10px;text-align:center;flex:1}
+    .stat h3{color:var(--indigo);margin:0;font-size:18px}
+    .stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* Sections */
+    section{padding:56px 0;border-bottom:1px solid rgba(10,30,60,0.04)}
+    .section-title{display:flex;align-items:baseline;gap:14px}
+    .section-title h2{margin:0;color:var(--indigo-2)}
+    .section-sum{color:var(--muted);margin-top:8px;max-width:70%}
+
+    /* Card grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(9,30,60,0.04);min-height:150px;display:flex;flex-direction:column}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+    .card h3{margin:0 0 6px;font-size:16px;color:var(--indigo-2)}
+    .card p{color:var(--muted);font-size:14px;margin:0}
+
+    /* Wide content and table */
+    .wide{display:flex;gap:18px;align-items:flex-start}
+    .wide .main{flex:2}
+    .wide .side{flex:1}
+    table{width:100%;border-collapse:collapse;margin-top:12px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px;overflow:hidden}
+    th,td{padding:12px;text-align:left;border-bottom:1px solid rgba(10,30,60,0.04)}
+    th{background:linear-gradient(90deg,var(--indigo),var(--indigo-2));color:white;font-weight:700}
+    tr:nth-child(even){background:rgba(11,87,161,0.02)}
+
+    /* Awards row */
+    .awards{display:flex;flex-wrap:wrap;gap:12px}
+    .award{flex:1;min-width:160px;background:linear-gradient(180deg,#fff,#f6fbff);padding:12px;border-radius:10px;box-shadow:0 8px 18px rgba(11,87,161,0.06);text-align:center}
+    .award strong{display:block;color:var(--indigo-2);font-size:16px}
+
+    /* Footer */
+    footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .grid{grid-template-columns:1fr 1fr}
+      .wide{flex-direction:column}
+      nav ul{display:none}
+      .container{padding:18px}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      .section-sum{max-width:100%}
+    }
+
+    /* subtle fade-in helper - initial state */
+    .reveal{opacity:0;transform:translateY(18px)}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">IndiGo</div>
+        <div>
+          <div style="font-weight:800;color:var(--indigo-2)">Performance & Career Management — IndiGo Airlines</div>
+          
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#Vision">Vission</a></li>
+          <li><a href="#Mission">Mission</a></li>
+          <li><a href="#pcm">PCM</a></li>
+          <li><a href="#people">People</a></li>
+          <li><a href="#sustain">Sustainability</a></li>
+          <li><a href="#recommend">Recommendations</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center">
+    
+        <button class="btn primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="hero" aria-label="Hero">
+      <div class="hero" >
+        <div class="hero-card reveal" id="heroLeft">
+          <span class="kicker">Project</span>
+          <h1>Performance & Career Management at IndiGo Airlines</h1>
+          <p class="lead">A detailed study of IndiGo's PCM practices — exploring how onboarding, learning, recognition and internal mobility drive retention and operational excellence.</p>
+
+          <div class="hero-stats">
+            <div class="stat"><h3>2,200+</h3><p>Daily flights</p></div>
+            <div class="stat"><h3>434</h3><p>Aircraft fleet</p></div>
+            <div class="stat"><h3>118M+</h3><p>Customers (FY 2025)</p></div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:10px">
+            <button class="btn primary" onclick="document.querySelector('#overview').scrollIntoView({behavior:'smooth'})">Explore Overview</button>
+            <button class="btn" onclick="document.querySelector('#pcm').scrollIntoView({behavior:'smooth'})">Jump to PCM</button>
+          </div>
+        </div>
+
+        <div class="hero-media reveal" id="heroDown" style="height:330px;">
+          <!-- Replace this image with any better hero plane image if you like -->
+          <img src="/Users/lahari/Downloads/image-removebg-preview.png" alt="Airplane in sky">
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="overview" aria-label="Overview"
+  style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;text-align:center;">
+  <div class="section-title">
+    <h1>Company Overview</h1>
+  </div>
+   <img src="https://crm.flightsmojo.in//UploadedImages/5b687aa6-39d4-4931-95ee-46c20e07c1f5.jpg" alt="Crew teamwork">
+  <p class="section-sum reveal" style="max-width:750px;">
+      <p class="section-sum reveal">
+        Founded in 2006, IndiGo has grown into India’s largest airline, operating over 2,200 daily flights, a fleet of 434 aircraft, and serving 131 destinations.
+        This project condenses FY 2024–25 Annual Report highlights toward understanding Performance and Career Management practices.
+      </p>
+      
+      <h2>Vision & Mission</h2>
+      <p>To be India’s preferred airline and a leading global carrier and Boost economic growth and connectivity through affordable air travel.</p>
+        <img src="https://d8it4huxumps7.cloudfront.net/uploads/images/opportunity/mobile_banner/62dc20c931141_feature-image.png" alt="Crew teamwork">
+     
+
+    
+
+      <div class="grid" style="margin-top:22px">
+        <div class="card reveal">
+          <img src="https://www.bangaloreaviation.com/wp-content/uploads/2010/08/IndiGo-New-Look-4.jpg" alt="Crew teamwork">
+          <h3>HR Philosophy</h3>
+          <p>Power of We. 6E values: Always Safe, Passionately Consistent, Service from the Heart, Humility with Pride, Power of We.</p>
+        </div>
+
+        <div class="card reveal">
+          <img src="https://www.interglobe.com/sites/default/files/2019-04/mobile-banner_320x460_iFLY_0.jpg" alt="Training classroom">
+          <h3>Training & Learning</h3>
+          <p>ifly Academy delivers technical & leadership training; IndiGoLD partners with ISB/Harvard for leadership development.</p>
+        </div>
+
+        <div class="card reveal">
+          <img src="https://www.goindigo.in/content/dam/s6web/in/en/assets/static-pages/awards/Awards-LP-Banner-MWEB-3x.jpg" alt="award trophy">
+          <h3>Awards & Recognition</h3>
+          <p>CAPA Airline of the Year, ch-aviation Youngest Fleet, TISS CLO awards — indicating strong investment in people and learning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PCM -->
+    <section id="pcm" aria-label="Performance & Career Management">
+      <div class="section-title">
+        <h2>What is PCM?</h2>
+      </div>
+      <p class="section-sum reveal">
+        Performance Management (continuous goal-setting and feedback) + Career Management (structured development & mobility). At IndiGo, PCM is aligned to operational KPIs (OTP, utilization) and employee-centric systems.
+      </p>
+
+      <div class="wide" style="margin-top:18px">
+        <div class="main reveal">
+          <h3 style="color:var(--indigo-2)">Core PCM Practices</h3>
+          <ul style="color:var(--muted);margin-top:10px;line-height:1.6">
+            <li><strong>Performance:</strong> KPI-driven (OTP, customer satisfaction), frequent surveys</li>
+            <li><strong>Recognition:</strong> 6E Recognise digital rewards platform</li>
+            <li><strong>Learning:</strong> ifly Academy - technical, simulation & leadership training</li>
+            <li><strong>Career:</strong> 6E New Careers with 34 learning paths and internal mobility</li>
+            <li><strong>Leadership:</strong> IndiGoLD — action learning with top schools</li>
+          </ul>
+
+          <h3 style="color:var(--indigo-2);margin-top:18px">Implementation & Tools</h3>
+          <p style="color:var(--muted)">
+            PCM is operationalized via digital platforms (ifly, 6E Recognise, 6Eskai AI assistant) and integrated into performance reviews, recognition flows and learning roadmaps.
+          </p>
+        </div>
+
+        <aside class="side reveal">
+          <div class="card" style="padding:14px">
+            <h3 style="font-size:15px">Key Metrics (FY 2025)</h3>
+            <p class="muted" style="margin-top:8px">OTP & low cancellations contributed to industry-leading NPS. Investment in training scaled through multiple ifly centers.</p>
+            <table aria-label="PCM KPIs">
+              <thead>
+                <tr><th>Metric</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Customers (annual)</td><td>118M+</td></tr>
+                <tr><td>Fleet</td><td>434</td></tr>
+                <tr><td>Daily Flights</td><td>2,200+</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PEOPLE -->
+    <section id="people" aria-label="People and Culture">
+      <div class="section-title">
+        <h2>People & Culture</h2>
+      </div>
+      <p class="section-sum reveal">IndiGo invests in inclusivity (EMBRACE), well-being (6E Mindcare), and practical career mobility programs to retain talent in a high-growth environment.</p>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card reveal">
+          <img src="/Users/lahari/Desktop/Screenshot 2025-10-19 at 8.52.55 PM.png" alt="diverse team">
+          <h3>Inclusion & Diversity</h3>
+          <p>220+ employees with disabilities; ISL training for thousands; strong female pilot percentage (16%).</p>
+        </div>
+        <div class="card reveal">
+          <img src="https://cabincrew24.com/wp-content/uploads/2023/07/Indigo-cabin-crew-requirements-benefits-salary-and-recruitment-process.jpg" alt="mental wellbeing">
+          <h3>Wellbeing & Recognition</h3>
+          <p>6E Mindcare counseling, Fit to Fly routines, 6E Recognise reward points to encourage peer recognition.</p>
+        </div>
+        <div class="card reveal">
+          <img src="/Users/lahari/Desktop/Screenshot 2025-10-19 at 9.06.59 PM.png" alt="training">
+          <h3>Learning & Mobility</h3>
+          <p>ifly training centers (multiple locations) deliver large-scale simulation & technical training; internal job rotation programs exist for career growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUSTAINABILITY -->
+    <section id="sustain" aria-label="Sustainability">
+      <div class="section-title">
+        <h2>Charting a Sustainable Course</h2>
+      </div>
+      <p class="section-sum reveal">IndiGo focuses on decarbonisation with a next-generation fleet (78% new), ground electrification, waste initiatives and community programs.</p>
+
+      <div class="awards" style="margin-top:18px">
+        <div class="award reveal">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop" alt="tree planting" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px">
+          <strong>178k Saplings</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Planted and nurtured as part of community programs</div>
+        </div>
+        <div class="award reveal">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="cargo" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px">
+          <strong>4 Lakh tonnes Cargo</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Robust cargo operations and international growth</div>
+        </div>
+        <div class="award reveal">
+          <img src="/Users/lahari/Desktop/Screenshot 2025-10-19 at 9.39.14 PM.png" alt="fleet" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px">
+          <strong>Young Fleet</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Average fleet age ~4.9 years — drives fuel efficiency</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="comparison" aria-label="Comparison">
+      <div class="section-title">
+        <h2>Comparison — Before vs After PCM</h2>
+      </div>
+      <p class="section-sum reveal">A clear transformation across feedback cadence, training breadth, recognition, inclusion and career structures after formal PCM implementation.</p>
+
+      <div class="reveal" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Before PCM</th><th>After PCM</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Feedback</td><td>Irregular</td><td>Regular surveys, 6E Voice</td></tr>
+            <tr><td>Training</td><td>Limited</td><td>ifly Academy, simulation & leadership tracks</td></tr>
+            <tr><td>Recognition</td><td>Occasional</td><td>6E Recognise digital rewards</td></tr>
+            <tr><td>Inclusion</td><td>Minimal focus</td><td>EMBRACE framework, ISL training</td></tr>
+            <tr><td>Career Paths</td><td>Unstructured</td><td>6E New Careers & internal mobility</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  
+ <!-- CHALLENGES -->
+    <section id="challenges" aria-label="Challenges">
+      <div class="section-title">
+        <h2>Challenges</h2>
+      </div>
+      <p class="section-sum reveal">Facing by Indigo</p>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card reveal">
+          <h3>Diversity</h3>
+          <p class="muted">•	Managing diversity across 66,000+ employees.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Work -life balance</h3>
+          <p class="muted">•	Maintaining work-life balance in high-pressure roles.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Operational Growth</h3>
+          <p class="muted">•	Keeping employees engaged during fast operational growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section id="recommend" aria-label="Recommendations">
+      <div class="section-title">
+        <h2>Recommendations</h2>
+      </div>
+      <p class="section-sum reveal">Actionable steps to strengthen PCM at IndiGo and support retention during rapid growth.</p>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="card reveal">
+          <h3>Mentorship & Coaching</h3>
+          <p class="muted">Formalise mentorship programs across key functions to accelerate early-career learning and retention.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Digital & Simulation Training</h3>
+          <p class="muted">Expand simulation-based modules in ifly and make personalized learning paths via analytics.</p>
+        </div>
+        <div class="card reveal">
+          <h3>AI-driven Feedback</h3>
+          <p class="muted">Use AI analytics to provide personalized development nudges and track career intent signals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <section id="contact" aria-label="Contact">
+      <div class="section-title">
+        <h2>Contact & Project Notes</h2>
+      </div>
+      <p class="section-sum reveal">Submitted by: <strong>Lahari, Yukthi, Srusti</strong> • Faculty Guide: Dr. Chitra Kesavan Ma'am • Subject: Performance & Career Management</p>
+
+      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px" class="reveal">
+          <div class="card">
+            <h3>Project Files</h3>
+            <p class="muted">See Your Work</p>
+            
+           
+            <a href="indigo.pdf" target="_blank" class="btn primary">
+  📄 View Full Project PDF
+</a>
+           
+            </div>
+            </div>
+
+        
+
+        
+
+        <div style="flex:1;min-width:260px" class="reveal">
+          <div class="card">
+            <h3>Send a Message</h3>
+            <form onsubmit="event.preventDefault();alert('Demo: message sent');">
+              <input placeholder="Your name" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb;margin-bottom:8px" required>
+              <textarea placeholder="Short message" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb;margin-bottom:8px" rows="4" required></textarea>
+              <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button class="btn ghost" type="reset">Reset</button>
+                <button class="btn primary" type="submit">Send</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2025 — Performance & Career Management at IndiGo Airlines— Project
+    </div>
+  </footer>
+
+  <script>
+    // Wait for GSAP to load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Simple reveal animations on scroll
+        gsap.utils.toArray('.reveal').forEach((el, i) => {
+          gsap.fromTo(el, {autoAlpha:0, y:30}, {
+            duration: 0.9,
+            autoAlpha:1, y:0,
+            ease: 'power3.out',
+            delay: i*0.06,
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          });
+        });
+
+        // Parallax effect for hero image
+        gsap.to('#heroRight img', {
+          y: -60,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.8 }
+        });
+
+        // float small subtle effect for logo
+        gsap.to('.logo',{y:6,yoyo:true,repeat:-1,duration:3,ease:'sine.inOut'});
+      }
+
+      // Smooth scrolling for header links
+      document.querySelectorAll('header nav a').forEach(a=>{
+        a.addEventListener('click', e=>{
+          e.preventDefault();
+          const targetId = a.getAttribute('href').slice(1);
+          const el = document.getElementById(targetId);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      });
+    });
+    
+  </script>
+</body>
+</html>
